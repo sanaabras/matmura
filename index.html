@@ -20,71 +20,72 @@
       --border: #dcccb0;
       --checked-bg: #d9efe6;
       --checked-border: #1f7a5c;
-      --shadow: 0 12px 30px rgba(46, 29, 12, 0.1);
-      --radius: 16px;
+      --shadow: 0 10px 28px rgba(46, 29, 12, 0.1);
+      --radius: 18px;
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
+      -webkit-tap-highlight-color: transparent;
     }
 
     body {
       font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.6;
+      line-height: 1.5;
       min-height: 100vh;
-      padding: 20px 14px 52px;
+      padding: 16px 14px 48px;
     }
 
     .container {
-      max-width: 960px;
+      max-width: 1060px;
       margin: 0 auto;
     }
 
+    /* Header */
     header {
       background: linear-gradient(135deg, var(--wood-dark), var(--wood));
       color: #fff;
       border-radius: 20px;
-      padding: 20px 24px;
+      padding: 16px 20px;
       box-shadow: var(--shadow);
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
-      margin-bottom: 20px;
+      gap: 12px;
+      margin-bottom: 18px;
     }
 
     .brand h1 {
-      font-size: 1.5rem;
+      font-size: 1.4rem;
       font-weight: 900;
       display: flex;
       align-items: center;
       gap: 8px;
-      letter-spacing: 0.3px;
     }
 
     .brand-en {
       background: rgba(255, 255, 255, 0.18);
       padding: 2px 10px;
       border-radius: 999px;
-      font-size: 0.95rem;
+      font-size: 0.9rem;
       direction: ltr;
     }
 
     .brand p {
-      font-size: 0.9rem;
+      font-size: 0.86rem;
       color: #f7e8d4;
-      margin-top: 3px;
+      margin-top: 2px;
     }
 
     .header-actions {
       display: flex;
-      flex-wrap: wrap;
       gap: 8px;
+      flex-wrap: wrap;
     }
 
     button {
@@ -92,14 +93,14 @@
       cursor: pointer;
       border: none;
       border-radius: 12px;
-      padding: 10px 15px;
-      font-size: 0.92rem;
+      padding: 11px 16px;
+      font-size: 0.95rem;
       font-weight: 700;
-      transition: transform 0.12s ease, background-color 0.15s ease, opacity 0.15s ease;
+      transition: transform 0.1s ease, background-color 0.15s ease;
     }
 
     button:active {
-      transform: scale(0.98);
+      transform: scale(0.97);
     }
 
     .btn-primary {
@@ -127,7 +128,7 @@
     }
 
     .btn-light:hover {
-      background: rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.26);
     }
 
     .btn-outline {
@@ -150,11 +151,17 @@
       background: #fad6d6;
     }
 
+    .btn-sm {
+      padding: 8px 12px;
+      font-size: 0.85rem;
+      border-radius: 10px;
+    }
+
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 22px;
+      padding: 20px;
       box-shadow: var(--shadow);
       margin-bottom: 18px;
     }
@@ -163,135 +170,110 @@
       display: none !important;
     }
 
-    /* Setup Wizard */
-    .wizard-steps {
+    /* Single-Screen Easy Setup */
+    .setup-header {
       display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
       gap: 10px;
-      margin-bottom: 18px;
-      flex-wrap: wrap;
     }
 
-    .step-badge {
-      padding: 5px 12px;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 700;
-      background: var(--surface-2);
-      color: var(--muted);
-    }
-
-    .step-badge.active {
-      background: var(--wood);
-      color: #fff;
-    }
-
-    .wizard-title {
+    .section-title {
       font-size: 1.2rem;
-      font-weight: 800;
-      margin-bottom: 6px;
+      font-weight: 900;
+      color: var(--wood-dark);
     }
 
-    .wizard-sub {
-      color: var(--muted);
-      font-size: 0.92rem;
-      margin-bottom: 16px;
-    }
-
-    .field-group {
-      margin-bottom: 16px;
+    .setup-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
     }
 
     .field-label {
       display: block;
       font-weight: 800;
       font-size: 0.92rem;
-      margin-bottom: 6px;
+      margin-bottom: 8px;
       color: var(--wood-dark);
     }
 
-    .text-input, .num-input {
+    .text-input,
+    .num-input {
       width: 100%;
-      padding: 11px 13px;
+      padding: 12px 14px;
       border-radius: 12px;
       border: 1.5px solid var(--border);
       background: #fff;
-      font-size: 0.98rem;
+      font-size: 1rem;
       font-family: inherit;
       color: var(--text);
     }
 
-    .text-input:focus, .num-input:focus {
+    .text-input:focus,
+    .num-input:focus {
       outline: none;
       border-color: var(--wood);
     }
 
-    .choice-grid {
+    .pill-group {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
-      gap: 12px;
-      margin-bottom: 18px;
+      grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+      gap: 10px;
     }
 
-    .choice-card {
+    .pill-btn {
       background: var(--surface);
       border: 2px solid var(--border);
       border-radius: 14px;
-      padding: 16px 12px;
+      padding: 13px 10px;
       text-align: center;
+      font-weight: 800;
+      font-size: 0.96rem;
+      color: var(--text);
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 6px;
-      color: var(--text);
+      justify-content: center;
+      gap: 3px;
     }
 
-    .choice-card:hover {
+    .pill-btn:hover {
       border-color: var(--wood-light);
       background: #fcf8f0;
     }
 
-    .choice-card.selected {
+    .pill-btn.selected {
+      background: var(--wood-dark);
+      border-color: var(--wood-dark);
+      color: #fff;
+    }
+
+    .pill-sub {
+      font-size: 0.78rem;
+      font-weight: 600;
+      opacity: 0.85;
+    }
+
+    .amount-pill.selected {
+      background: var(--accent);
       border-color: var(--accent);
-      background: var(--checked-bg);
+      color: #fff;
     }
 
-    .choice-icon {
-      font-size: 1.65rem;
-    }
-
-    .choice-main {
-      font-size: 1.05rem;
-      font-weight: 800;
-    }
-
-    .choice-desc {
-      font-size: 0.8rem;
-      color: var(--muted);
-    }
-
-    .custom-design-box {
-      background: var(--surface-2);
-      border: 1.5px dashed var(--wood-light);
-      border-radius: 16px;
-      padding: 16px;
-      margin-bottom: 18px;
+    .two-cols {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 14px;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
     }
 
-    .custom-design-box .hint-note {
-      grid-column: 1 / -1;
-      font-size: 0.84rem;
-      color: var(--muted);
-    }
-
-    .wizard-nav {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      margin-top: 10px;
+    .submit-btn {
+      width: 100%;
+      padding: 14px;
+      font-size: 1.05rem;
+      border-radius: 14px;
+      margin-top: 6px;
     }
 
     button:disabled {
@@ -302,20 +284,23 @@
     /* Vault Tabs */
     .vaults-bar {
       display: flex;
-      flex-wrap: wrap;
       gap: 8px;
-      margin-bottom: 16px;
-      align-items: center;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 14px;
+      scrollbar-width: thin;
     }
 
     .vault-tab {
-      padding: 8px 14px;
+      white-space: nowrap;
+      padding: 9px 16px;
       border-radius: 999px;
       background: var(--surface);
       border: 1.5px solid var(--border);
       color: var(--text);
-      font-size: 0.88rem;
+      font-size: 0.9rem;
       font-weight: 700;
+      flex-shrink: 0;
     }
 
     .vault-tab.active {
@@ -324,37 +309,56 @@
       border-color: var(--wood-dark);
     }
 
-    /* Stats & Privacy */
-    .stats-grid {
+    /* Desktop + Mobile Layout for Active Vault */
+    .workspace {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
-      gap: 12px;
+      grid-template-columns: 310px 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .summary-card {
+      position: sticky;
+      top: 16px;
+      margin-bottom: 0;
+    }
+
+    .stats-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
       margin-bottom: 16px;
     }
 
     .stat-box {
       background: var(--surface-2);
       border-radius: 14px;
-      padding: 14px 16px;
+      padding: 12px 14px;
       border: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
     }
 
     .stat-label {
-      font-size: 0.82rem;
+      font-size: 0.85rem;
       color: var(--muted);
       font-weight: 700;
     }
 
     .stat-value {
-      font-size: 1.25rem;
-      font-weight: 800;
-      margin-top: 4px;
+      font-size: 1.12rem;
+      font-weight: 900;
       direction: ltr;
-      text-align: right;
+    }
+
+    .stat-box.highlight .stat-value {
+      color: var(--accent-hover);
     }
 
     .progress-wrap {
-      margin-bottom: 20px;
+      margin-bottom: 16px;
     }
 
     .progress-meta {
@@ -363,7 +367,7 @@
       font-size: 0.86rem;
       color: var(--muted);
       margin-bottom: 6px;
-      font-weight: 700;
+      font-weight: 800;
     }
 
     .progress-track {
@@ -382,26 +386,29 @@
       transition: width 0.25s ease;
     }
 
-    /* Classic Trend Square Wooden Vault */
+    .vault-actions-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    /* Wooden Board */
     .vault-frame-outer {
-      max-width: 720px;
-      margin: 0 auto;
       background: linear-gradient(145deg, #9c632d, #6b3f18);
-      padding: 18px;
-      border-radius: 26px;
+      padding: 14px;
+      border-radius: 24px;
       box-shadow:
-        0 18px 36px rgba(58, 32, 10, 0.22),
+        0 16px 32px rgba(58, 32, 10, 0.2),
         inset 0 2px 3px rgba(255, 224, 180, 0.35),
         inset 0 -3px 6px rgba(30, 15, 3, 0.45);
       border: 3px solid #4a290e;
-      position: relative;
     }
 
     .vault-board {
       background: linear-gradient(180deg, #fdf8ee 0%, #f5ebd6 100%);
-      border: 4px solid var(--wood-dark);
-      border-radius: 18px;
-      padding: 18px;
+      border: 3px solid var(--wood-dark);
+      border-radius: 16px;
+      padding: 16px;
       box-shadow: inset 0 0 0 2px #d8c29d;
     }
 
@@ -410,43 +417,33 @@
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
-      margin-bottom: 14px;
-      padding-bottom: 12px;
+      gap: 8px;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
       border-bottom: 2px dashed #d6c19e;
     }
 
-    .vault-title-wrap {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-
     .vault-custom-name {
-      font-size: 1.25rem;
+      font-size: 1.2rem;
       font-weight: 900;
       color: var(--wood-dark);
-      display: flex;
-      align-items: center;
-      gap: 8px;
     }
 
     .vault-board-subtitle {
       font-weight: 700;
       color: var(--muted);
-      font-size: 0.88rem;
+      font-size: 0.85rem;
     }
 
     .coin-slot-bar {
       display: flex;
-      align-items: center;
       justify-content: center;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .coin-slot {
-      width: 150px;
-      height: 10px;
+      width: 130px;
+      height: 9px;
       background: #2b1809;
       border-radius: 999px;
       border: 2px solid #c68b4d;
@@ -455,18 +452,18 @@
 
     .squares-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(82px, 1fr));
-      gap: 9px;
+      grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
+      gap: 10px;
     }
 
     .tile {
       background: #ffffff;
       border: 2px solid #cfa874;
-      border-radius: 10px;
-      padding: 9px 5px;
+      border-radius: 12px;
+      padding: 10px 6px;
       text-align: center;
-      font-weight: 800;
-      font-size: 0.9rem;
+      font-weight: 900;
+      font-size: 0.96rem;
       color: var(--text);
       position: relative;
       user-select: none;
@@ -474,7 +471,7 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      min-height: 58px;
+      min-height: 66px;
       box-shadow: 0 2px 0 #d6be9b;
     }
 
@@ -485,10 +482,10 @@
     }
 
     .tile-day {
-      font-size: 0.7rem;
+      font-size: 0.74rem;
       font-weight: 700;
       color: var(--muted);
-      margin-bottom: 1px;
+      margin-bottom: 2px;
     }
 
     .tile.checked {
@@ -496,7 +493,6 @@
       border-color: var(--checked-border);
       color: var(--accent-hover);
       box-shadow: inset 0 1px 3px rgba(23, 93, 69, 0.18);
-      opacity: 0.94;
     }
 
     .tile.checked .tile-val {
@@ -506,37 +502,36 @@
     .tile.checked::after {
       content: "✓";
       position: absolute;
-      top: 3px;
-      left: 6px;
-      font-size: 0.78rem;
+      top: 4px;
+      left: 7px;
+      font-size: 0.85rem;
       font-weight: 900;
       color: var(--accent-hover);
     }
 
     .note-box {
-      margin-top: 18px;
+      margin-top: 14px;
       background: #fff9ee;
       border-right: 4px solid var(--wood-light);
-      padding: 12px 14px;
+      padding: 10px 12px;
       border-radius: 10px;
-      font-size: 0.88rem;
+      font-size: 0.84rem;
       color: var(--muted);
     }
 
     /* Backup Panel */
     .backup-code-box {
       width: 100%;
-      padding: 12px 14px;
+      padding: 12px;
       border-radius: 12px;
       border: 1.5px solid var(--border);
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 700;
       background: #fcfaf6;
       margin: 12px 0;
       direction: ltr;
       text-align: left;
-      word-break: break-all;
     }
 
     .backup-actions {
@@ -554,9 +549,9 @@
       color: #fff;
       padding: 10px 18px;
       border-radius: 999px;
-      font-size: 0.88rem;
+      font-size: 0.9rem;
       font-weight: 700;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
       z-index: 999;
       opacity: 0;
       pointer-events: none;
@@ -566,6 +561,92 @@
     .toast.show {
       opacity: 1;
     }
+
+    /* Responsive Adjustments for Mobile & Tablet */
+    @media (max-width: 820px) {
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+
+      .summary-card {
+        position: static;
+      }
+
+      .stats-list {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .stat-box {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 10px 12px;
+      }
+
+      .stat-value {
+        font-size: 1rem;
+      }
+    }
+
+    @media (max-width: 520px) {
+      body {
+        padding: 10px 10px 40px;
+      }
+
+      header {
+        padding: 14px 16px;
+        border-radius: 16px;
+      }
+
+      .brand h1 {
+        font-size: 1.25rem;
+      }
+
+      .header-actions {
+        width: 100%;
+      }
+
+      .header-actions button {
+        flex: 1;
+        padding: 10px 10px;
+        font-size: 0.88rem;
+      }
+
+      .card {
+        padding: 16px;
+      }
+
+      .two-cols {
+        grid-template-columns: 1fr;
+      }
+
+      .stats-list {
+        grid-template-columns: 1fr;
+      }
+
+      .stat-box {
+        flex-direction: row;
+        align-items: center;
+      }
+
+      .vault-frame-outer {
+        padding: 10px;
+        border-radius: 18px;
+      }
+
+      .vault-board {
+        padding: 12px;
+      }
+
+      .squares-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+      }
+
+      .tile {
+        min-height: 62px;
+        font-size: 0.9rem;
+      }
+    }
   </style>
 </head>
 <body>
@@ -573,120 +654,115 @@
     <header>
       <div class="brand">
         <h1>🪙 تيكّات <span class="brand-en">Tikkat</span></h1>
-        <p>صمّم مطمورتك، سمّها، واشطب مربعاتها خطوة بخطوة — بدون ربط بنكي</p>
+        <p>ادخر خطوة بخطوة واشطب مربعاتك بسهولة</p>
       </div>
       <div class="header-actions">
-        <button type="button" class="btn-light" id="btnTogglePrivacy">👁️ إظهار المبلغ</button>
         <button type="button" class="btn-light" id="btnNewVault">+ مطمورة جديدة</button>
-        <button type="button" class="btn-light" id="btnToggleBackup">🔑 كود الحفظ</button>
+        <button type="button" class="btn-light" id="btnToggleBackup">🔑 النسخ الاحتياطي</button>
       </div>
     </header>
 
     <!-- Short Code Backup Panel -->
     <section class="card hidden" id="backupPanel">
-      <div class="wizard-title">كود النسخ الاحتياطي القصير لـ Tikkat</div>
-      <p class="wizard-sub">
-        يتم حفظ بياناتك تلقائياً على متصفحك. ولضمان عدم ضياعها إذا حُذف الموقع أو بدّلت جهازك، انسخ الكود القصير واحفظه في الملاحظات أو واتساب، ثم الصقه هنا بأي وقت لاسترجاع كل شيء.
-      </p>
-      <div class="backup-actions">
-        <button type="button" class="btn-primary" id="btnExportCode">⚡ توليد كود قصير</button>
-        <button type="button" class="btn-outline" id="btnCopyCode">📋 نسخ الكود</button>
-        <button type="button" class="btn-wood" id="btnImportCode">♻️ استرجاع من الكود</button>
+      <div class="setup-header">
+        <div class="section-title">النسخ الاحتياطي السريع</div>
+        <button type="button" class="btn-outline btn-sm" id="btnCloseBackup">إغلاق</button>
       </div>
+      <p style="font-size:0.88rem; color:var(--muted);">
+        تُحفظ بياناتك تلقائياً على هذا الجهاز. انسخ الكود القصير للاحتفاظ بنسخة احتياطية أو لنقل مطموراتك إلى جهاز آخر.
+      </p>
       <input
         type="text"
         id="backupCodeInput"
         class="backup-code-box"
-        placeholder="TK1-... سيظهر هنا كودك القصير، أو الصق كوداً محفوظاً واضغط استرجاع"
+        placeholder="TK1-... سيظهر كود الحفظ هنا أو الصق كوداً محفوظاً"
       />
+      <div class="backup-actions">
+        <button type="button" class="btn-primary" id="btnExportAndCopy">📋 توليد ونسخ الكود</button>
+        <button type="button" class="btn-wood" id="btnImportCode">♻️ استرجاع البيانات</button>
+      </div>
     </section>
 
-    <!-- Setup Wizard: Step 1 (Currency) -> Step 2 (Name, Days/Mode, Amount & Sections) -->
-    <section class="card hidden" id="setupWizard">
-      <div class="wizard-steps">
-        <span class="step-badge active" id="badgeStep1">1. اختيار العملة</span>
-        <span class="step-badge" id="badgeStep2">2. تسمية وتصميم المطمورة</span>
+    <!-- One-Step Easy Setup -->
+    <section class="card hidden" id="setupCard">
+      <div class="setup-header">
+        <div class="section-title">إنشاء مطمورة جديدة</div>
+        <button type="button" class="btn-outline btn-sm hidden" id="btnCancelSetup">إلغاء</button>
       </div>
 
-      <!-- Step 1 -->
-      <div id="step1Box">
-        <div class="wizard-title">أولاً: اختر عملة التحدي</div>
-        <div class="wizard-sub">حدد العملة التي ستدخر بها في المكان الذي تختاره.</div>
-        <div class="choice-grid">
-          <button type="button" class="choice-card" data-currency="USD">
-            <span class="choice-icon">💵</span>
-            <span class="choice-main">الدولار الأمريكي ($)</span>
-            <span class="choice-desc">تحدي 30 أو 50 يوماً، أو مبلغ وأقسام من اختيارك</span>
-          </button>
-          <button type="button" class="choice-card" data-currency="SYP">
-            <span class="choice-icon">🇸🇾</span>
-            <span class="choice-main">العملة السورية الجديدة (ل.س)</span>
-            <span class="choice-desc">تحدي 30 أو 50 يوماً، أو مبلغ وأقسام من اختيارك</span>
-          </button>
-        </div>
-        <div class="wizard-nav">
-          <button type="button" class="btn-outline hidden" id="btnCancelNewVault">إلغاء</button>
-          <span></span>
-          <button type="button" class="btn-primary" id="btnToStep2" disabled>التالي: تصميم المطمورة ←</button>
-        </div>
-      </div>
-
-      <!-- Step 2 -->
-      <div id="step2Box" class="hidden">
-        <div class="wizard-title" id="step2Title">ثانياً: سمّ مطمورتك واختر نظام التحدي</div>
-        <div class="wizard-sub">تُقسّم المبالغ بمربعات متنوعة (مثلاً 20، 30، 50 أو فئات مناسبة لعملتك) لتكون التحديات ممتعة وغير مكررة.</div>
-
-        <div class="field-group">
+      <div class="setup-grid">
+        <div>
           <label class="field-label" for="vaultNameInput">اسم المطمورة (اختياري)</label>
           <input
             type="text"
             id="vaultNameInput"
             class="text-input"
             maxlength="40"
-            placeholder="مثال: مطمورة السفر، تحدي الـ 30 يوماً، ادخار الطوارئ..."
+            placeholder="مثال: مطمورة السفر، ادخار الطوارئ..."
           />
         </div>
 
-        <div class="field-label">اختر نمط التحدي</div>
-        <div class="choice-grid" id="modeGrid">
-          <button type="button" class="choice-card" data-mode="days30">
-            <span class="choice-icon">📅</span>
-            <span class="choice-main">مطمورة 30 يوماً</span>
-            <span class="choice-desc">30 مربعاً بمبالغ متنوعة مجموعها هدفك</span>
-          </button>
-          <button type="button" class="choice-card" data-mode="days50">
-            <span class="choice-icon">🗓️</span>
-            <span class="choice-main">مطمورة 50 يوماً</span>
-            <span class="choice-desc">50 مربعاً بمبالغ متنوعة مجموعها هدفك</span>
-          </button>
-          <button type="button" class="choice-card" data-mode="custom">
-            <span class="choice-icon">🧩</span>
-            <span class="choice-main">صمّم مطمورتك بنفسك</span>
-            <span class="choice-desc">حدد المبلغ وعدد الأقسام (المربعات)</span>
-          </button>
+        <div>
+          <span class="field-label">1. اختر العملة</span>
+          <div class="pill-group">
+            <button type="button" class="pill-btn selected" data-currency="USD">
+              <span>💵 دولار ($)</span>
+            </button>
+            <button type="button" class="pill-btn" data-currency="SYP">
+              <span>🇸🇾 ليرة سورية (ل.س)</span>
+            </button>
+          </div>
         </div>
 
-        <!-- Preset amounts for 30 / 50 days -->
-        <div id="daysPresetSection" class="hidden">
-          <div class="field-label" id="daysPresetLabel">اختر المبلغ الكلي للتحدي</div>
-          <div class="choice-grid" id="daysAmountsGrid"></div>
+        <div>
+          <span class="field-label">2. اختر المدة أو النظام</span>
+          <div class="pill-group">
+            <button type="button" class="pill-btn selected" data-mode="days30">
+              <span>30 يوماً</span>
+              <span class="pill-sub">30 مربعاً</span>
+            </button>
+            <button type="button" class="pill-btn" data-mode="days50">
+              <span>50 يوماً</span>
+              <span class="pill-sub">50 مربعاً</span>
+            </button>
+            <button type="button" class="pill-btn" data-mode="custom">
+              <span>مخصص</span>
+              <span class="pill-sub">مبلغ وأقسام حرة</span>
+            </button>
+          </div>
         </div>
 
-        <!-- Custom amount + custom sections -->
-        <div class="custom-design-box hidden" id="customDesignBox">
+        <!-- Preset Amounts for 30 / 50 Days -->
+        <div id="presetSection">
+          <span class="field-label">3. اختر المبلغ الكلي</span>
+          <div class="pill-group" id="presetAmountsGrid"></div>
+          <div id="otherAmountWrap" class="hidden" style="margin-top:10px;">
+            <input
+              type="number"
+              id="presetCustomAmountInput"
+              class="num-input"
+              min="1"
+              step="any"
+              placeholder="اكتب المبلغ الكلي المطلوب"
+            />
+          </div>
+        </div>
+
+        <!-- Custom Mode Inputs -->
+        <div id="customSection" class="two-cols hidden">
           <div>
-            <label class="field-label" for="customAmountInput">المبلغ الكلي للمطمورة</label>
+            <label class="field-label" for="customAmountInput">المبلغ الكلي</label>
             <input
               type="number"
               id="customAmountInput"
               class="num-input"
               min="1"
               step="any"
-              placeholder="مثال: 10000 أو 300"
+              placeholder="مثال: 500 أو 50000"
             />
           </div>
           <div>
-            <label class="field-label" for="customSectionsInput">عدد الأقسام (المربعات)</label>
+            <label class="field-label" for="customSectionsInput">عدد المربعات</label>
             <input
               type="number"
               id="customSectionsInput"
@@ -694,18 +770,14 @@
               min="1"
               max="200"
               step="1"
-              placeholder="مثال: 20 أو 30 أو 50 (اختياري)"
+              value="20"
             />
-          </div>
-          <div class="hint-note">
-            إذا حددت عدد الأقسام، سيوزع التطبيق المبلغ على هذا العدد بمبالغ متنوعة ومناسبة لعملتك (بدلاً من تكرار نفس الرقم في كل خانة). وإذا تركته فارغاً، سيختار عدداً مناسباً تلقائياً.
           </div>
         </div>
 
-        <div class="wizard-nav">
-          <button type="button" class="btn-outline" id="btnBackToStep1">→ العودة للعملة</button>
-          <button type="button" class="btn-primary" id="btnCreateVault" disabled>إنشاء المطمورة وبدء التحدي</button>
-        </div>
+        <button type="button" class="btn-primary submit-btn" id="btnCreateVault">
+          ابدأ التحدي الآن
+        </button>
       </div>
     </section>
 
@@ -713,49 +785,50 @@
     <section id="vaultView" class="hidden">
       <div class="vaults-bar" id="vaultsBar"></div>
 
-      <div class="card">
-        <div class="stats-grid">
-          <div class="stat-box">
-            <div class="stat-label">المبلغ المجمّع حتى الآن</div>
-            <div class="stat-value" id="statSaved">••••••••</div>
+      <div class="workspace">
+        <!-- Summary & Controls -->
+        <div class="card summary-card">
+          <div class="stats-list">
+            <div class="stat-box highlight">
+              <span class="stat-label">المجمّع</span>
+              <span class="stat-value" id="statSaved">0</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-label">المتبقي</span>
+              <span class="stat-value" id="statRemaining">0</span>
+            </div>
+            <div class="stat-box">
+              <span class="stat-label">المنجز</span>
+              <span class="stat-value" id="statTiles">0 / 0</span>
+            </div>
           </div>
-          <div class="stat-box">
-            <div class="stat-label">المبلغ المتبقي لإكمال التحدي</div>
-            <div class="stat-value" id="statRemaining">••••••••</div>
+
+          <div class="progress-wrap">
+            <div class="progress-meta">
+              <span>نسبة الإنجاز</span>
+              <span id="progressPercent">0%</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" id="progressFill"></div>
+            </div>
           </div>
-          <div class="stat-box">
-            <div class="stat-label">الهدف الكلي للمطمورة</div>
-            <div class="stat-value" id="statTarget">••••••••</div>
+
+          <div class="vault-actions-row">
+            <button type="button" class="btn-outline btn-sm" id="btnResetVault">إعادة ضبط</button>
+            <button type="button" class="btn-danger btn-sm" id="btnDeleteVault">حذف المطمورة</button>
           </div>
-          <div class="stat-box">
-            <div class="stat-label">التيكّات المنجزة</div>
-            <div class="stat-value" id="statTiles">0 / 0</div>
+
+          <div class="note-box">
+            💡 اضغط على أي مربع لوضع علامة <strong>✓</strong> عند وضع المبلغ في مطمورتك.
           </div>
         </div>
 
-        <div class="progress-wrap">
-          <div class="progress-meta">
-            <span>نسبة الإنجاز</span>
-            <span id="progressPercent">مخفي (اضغط إظهار المبلغ)</span>
-          </div>
-          <div class="progress-track">
-            <div class="progress-fill" id="progressFill"></div>
-          </div>
-        </div>
-
-        <!-- Square Wooden Tikkat Board -->
+        <!-- Wooden Board -->
         <div class="vault-frame-outer">
           <div class="vault-board">
             <div class="vault-board-header">
-              <div class="vault-title-wrap">
-                <div class="vault-custom-name" id="boardCustomName">مطمورة Tikkat</div>
-                <div class="vault-board-subtitle" id="boardSubtitle">تفاصيل التحدي</div>
-              </div>
-              <div style="display:flex; gap:8px; flex-wrap:wrap;">
-                <button type="button" class="btn-outline" id="btnRenameVault">✏️ تسمية</button>
-                <button type="button" class="btn-outline" id="btnResetVault">إعادة ضبط</button>
-                <button type="button" class="btn-danger" id="btnDeleteVault">حذف</button>
-              </div>
+              <div class="vault-custom-name" id="boardCustomName">مطمورة Tikkat</div>
+              <div class="vault-board-subtitle" id="boardSubtitle">تفاصيل التحدي</div>
             </div>
 
             <div class="coin-slot-bar" title="فتحة إدخال النقود">
@@ -765,10 +838,6 @@
             <div class="squares-grid" id="squaresGrid"></div>
           </div>
         </div>
-
-        <div class="note-box">
-          💡 <strong>تنويه:</strong> تطبيق <strong>Tikkat</strong> أداة تتبع شخصية فقط ولا يرتبط بأي حساب بنكي أو محفظة إلكترونية. ضع أموالك في المكان الذي تختاره، ثم اضغط على كل مربع لوضع "تيك" عند إيداعه.
-        </div>
       </div>
     </section>
   </div>
@@ -776,39 +845,33 @@
   <div class="toast" id="toast"></div>
 
   <script>
-    const STORAGE_KEY = "tikkat_vault_v3";
+    const STORAGE_KEY = "tikkat_vault_v4";
 
     const PRESET_AMOUNTS = {
       USD: [100, 300, 500, 1000],
-      SYP: [10000, 20000, 50000, 100000, 200000]
+      SYP: [10000, 20000, 50000, 100000]
     };
 
     let state = loadState();
     let draft = {
-      currency: null,
-      mode: null, // "days30" | "days50" | "custom"
-      amount: null,
-      sections: null
+      currency: "USD",
+      mode: "days30",
+      presetAmount: 300,
+      isOtherAmount: false
     };
 
     // DOM Elements
-    const setupWizard = document.getElementById("setupWizard");
-    const step1Box = document.getElementById("step1Box");
-    const step2Box = document.getElementById("step2Box");
-    const badgeStep1 = document.getElementById("badgeStep1");
-    const badgeStep2 = document.getElementById("badgeStep2");
-    const step2Title = document.getElementById("step2Title");
+    const setupCard = document.getElementById("setupCard");
+    const btnCancelSetup = document.getElementById("btnCancelSetup");
     const vaultNameInput = document.getElementById("vaultNameInput");
-    const daysPresetSection = document.getElementById("daysPresetSection");
-    const daysPresetLabel = document.getElementById("daysPresetLabel");
-    const daysAmountsGrid = document.getElementById("daysAmountsGrid");
-    const customDesignBox = document.getElementById("customDesignBox");
+    const presetSection = document.getElementById("presetSection");
+    const presetAmountsGrid = document.getElementById("presetAmountsGrid");
+    const otherAmountWrap = document.getElementById("otherAmountWrap");
+    const presetCustomAmountInput = document.getElementById("presetCustomAmountInput");
+    const customSection = document.getElementById("customSection");
     const customAmountInput = document.getElementById("customAmountInput");
     const customSectionsInput = document.getElementById("customSectionsInput");
-    const btnToStep2 = document.getElementById("btnToStep2");
-    const btnBackToStep1 = document.getElementById("btnBackToStep1");
     const btnCreateVault = document.getElementById("btnCreateVault");
-    const btnCancelNewVault = document.getElementById("btnCancelNewVault");
 
     const vaultView = document.getElementById("vaultView");
     const vaultsBar = document.getElementById("vaultsBar");
@@ -818,35 +881,29 @@
 
     const statSaved = document.getElementById("statSaved");
     const statRemaining = document.getElementById("statRemaining");
-    const statTarget = document.getElementById("statTarget");
     const statTiles = document.getElementById("statTiles");
     const progressPercent = document.getElementById("progressPercent");
     const progressFill = document.getElementById("progressFill");
 
-    const btnTogglePrivacy = document.getElementById("btnTogglePrivacy");
-    const btnNewVault = document.getElementById("btnNewVault");
-    const btnToggleBackup = document.getElementById("btnToggleBackup");
     const backupPanel = document.getElementById("backupPanel");
     const backupCodeInput = document.getElementById("backupCodeInput");
 
     function defaultState() {
       return {
         vaults: [],
-        activeVaultId: null,
-        revealAmounts: false
+        activeVaultId: null
       };
     }
 
     function loadState() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("tikkat_vault_v3");
         if (!raw) return defaultState();
         const parsed = JSON.parse(raw);
         if (!Array.isArray(parsed.vaults)) return defaultState();
         return {
           vaults: parsed.vaults,
-          activeVaultId: parsed.activeVaultId || (parsed.vaults[0]?.id ?? null),
-          revealAmounts: Boolean(parsed.revealAmounts)
+          activeVaultId: parsed.activeVaultId || (parsed.vaults[0]?.id ?? null)
         };
       } catch {
         return defaultState();
@@ -862,7 +919,7 @@
       toast.textContent = msg;
       toast.classList.add("show");
       clearTimeout(showToast._timer);
-      showToast._timer = setTimeout(() => toast.classList.remove("show"), 2400);
+      showToast._timer = setTimeout(() => toast.classList.remove("show"), 2300);
     }
 
     function formatMoney(amount, currency) {
@@ -875,18 +932,13 @@
       return `${rounded.toLocaleString("ar-SY")} ل.س`;
     }
 
-    function currencyLabel(currency) {
-      return currency === "USD" ? "الدولار الأمريكي ($)" : "العملة السورية الجديدة (ل.س)";
-    }
-
     function getDefaultVaultName(vault, index) {
       if (vault.name && vault.name.trim()) return vault.name.trim();
-      if (vault.mode === "days30") return `Tikkat 30d #${index + 1}`;
-      if (vault.mode === "days50") return `Tikkat 50d #${index + 1}`;
-      return `Tikkat #${index + 1}`;
+      if (vault.mode === "days30") return `تحدي 30 يوماً #${index + 1}`;
+      if (vault.mode === "days50") return `تحدي 50 يوماً #${index + 1}`;
+      return `مطمورة #${index + 1}`;
     }
 
-    // Pick currency-appropriate step / denomination scale for uneven but realistic squares
     function getScaleStep(target, count, currency) {
       const avg = target / Math.max(1, count);
       if (currency === "USD") {
@@ -895,7 +947,6 @@
         if (avg >= 4) return 1;
         return 0.5;
       }
-      // For SYP or larger currencies
       if (avg >= 10000) return 2000;
       if (avg >= 3000) return 500;
       if (avg >= 500) return 100;
@@ -908,7 +959,6 @@
       return Math.round(val * inv) / inv;
     }
 
-    // Generate N varied (unequal) squares summing to exact target amount
     function splitIntoVariedSections(target, count, currency, isDayMode) {
       const cleanTarget = Number(target);
       const n = Math.max(1, Math.min(200, Math.round(count)));
@@ -917,26 +967,24 @@
         return [{
           id: 0,
           value: cleanTarget,
-          dayLabel: isDayMode ? "يوم 1" : "قسم 1",
+          dayLabel: isDayMode ? "يوم 1" : "مربع 1",
           checked: false
         }];
       }
 
       const step = getScaleStep(cleanTarget, n, currency);
       const avg = cleanTarget / n;
-
-      // Create varied multipliers around 1 (e.g., 0.5x, 0.75x, 1x, 1.25x, 1.5x)
       const weights = [];
+
       for (let i = 0; i < n; i++) {
-        const factor = 0.45 + Math.random() * 1.15; // varies roughly from ~0.45x to ~1.6x average
+        const factor = 0.45 + Math.random() * 1.15;
         weights.push(Math.max(step, roundToStep(avg * factor, step)));
       }
 
-      // Adjust so sum equals cleanTarget accurately
       const rawSum = weights.reduce((a, b) => a + b, 0);
       let diff = Number((cleanTarget - rawSum).toFixed(2));
-
       let guard = 0;
+
       while (Math.abs(diff) >= step * 0.5 && guard < 1000) {
         const idx = Math.floor(Math.random() * n);
         if (diff > 0) {
@@ -951,7 +999,6 @@
         guard++;
       }
 
-      // Put any tiny remainder into the last square so total is exact
       const currentSum = weights.reduce((a, b) => a + b, 0);
       const finalRemainder = Number((cleanTarget - currentSum).toFixed(2));
       weights[n - 1] = Math.max(0.01, Number((weights[n - 1] + finalRemainder).toFixed(2)));
@@ -959,457 +1006,314 @@
       return weights.map((val, i) => ({
         id: i,
         value: val,
-        dayLabel: isDayMode ? `يوم ${i + 1}` : `قسم ${i + 1}`,
+        dayLabel: isDayMode ? `يوم ${i + 1}` : `مربع ${i + 1}`,
         checked: false
       }));
     }
 
-    // Automatic varied denominations when sections count is not specified in custom mode
-    function buildAutoTiles(target, currency) {
-      const cleanTarget = Number(target);
-      let denoms = [];
+    function renderPresetAmounts() {
+      const list = PRESET_AMOUNTS[draft.currency];
+      presetAmountsGrid.innerHTML = "";
 
-      if (currency === "USD") {
-        if (cleanTarget <= 150) denoms = [20, 10, 5, 2, 1];
-        else if (cleanTarget <= 400) denoms = [50, 20, 10, 5, 1];
-        else denoms = [100, 50, 20, 10, 5, 1];
-      } else {
-        if (cleanTarget <= 25000) denoms = [5000, 2000, 1000, 500];
-        else if (cleanTarget <= 100000) denoms = [10000, 5000, 2000, 1000];
-        else denoms = [25000, 10000, 5000, 2000, 1000];
-      }
+      list.forEach((amt) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "pill-btn amount-pill" + (!draft.isOtherAmount && draft.presetAmount === amt ? " selected" : "");
+        btn.textContent = formatMoney(amt, draft.currency);
+        btn.addEventListener("click", () => {
+          draft.presetAmount = amt;
+          draft.isOtherAmount = false;
+          otherAmountWrap.classList.add("hidden");
+          renderPresetAmounts();
+        });
+        presetAmountsGrid.appendChild(btn);
+      });
 
-      const values = [];
-      let remaining = cleanTarget;
-      const maxTiles = 60;
-
-      while (remaining > 0 && values.length < maxTiles - 1) {
-        const valid = denoms.filter((d) => d <= remaining);
-        if (!valid.length) break;
-        const idx = Math.floor(Math.random() * valid.length);
-        const pick = valid[idx];
-        values.push(pick);
-        remaining = Number((remaining - pick).toFixed(2));
-      }
-
-      if (remaining > 0) {
-        if (values.length >= maxTiles) {
-          values[values.length - 1] = Number((values[values.length - 1] + remaining).toFixed(2));
-        } else {
-          values.push(remaining);
-        }
-      }
-
-      for (let i = values.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [values[i], values[j]] = [values[j], values[i]];
-      }
-
-      return values.map((val, index) => ({
-        id: index,
-        value: val,
-        dayLabel: `مربع ${index + 1}`,
-        checked: false
-      }));
+      const otherBtn = document.createElement("button");
+      otherBtn.type = "button";
+      otherBtn.className = "pill-btn amount-pill" + (draft.isOtherAmount ? " selected" : "");
+      otherBtn.textContent = "مبلغ آخر";
+      otherBtn.addEventListener("click", () => {
+        draft.isOtherAmount = true;
+        otherAmountWrap.classList.remove("hidden");
+        renderPresetAmounts();
+        presetCustomAmountInput.focus();
+      });
+      presetAmountsGrid.appendChild(otherBtn);
     }
 
-    function buildVaultTiles({ currency, mode, amount, sections }) {
-      if (mode === "days30") {
-        return splitIntoVariedSections(amount, 30, currency, true);
-      }
-      if (mode === "days50") {
-        return splitIntoVariedSections(amount, 50, currency, true);
-      }
-      if (sections && sections > 0) {
-        return splitIntoVariedSections(amount, sections, currency, false);
-      }
-      return buildAutoTiles(amount, currency);
-    }
-
-    // Wizard Controls
-    function openWizard(allowCancel = false) {
-      draft = { currency: null, mode: null, amount: null, sections: null };
+    function openSetup(allowCancel = false) {
       vaultNameInput.value = "";
+      presetCustomAmountInput.value = "";
       customAmountInput.value = "";
-      customSectionsInput.value = "";
-      daysPresetSection.classList.add("hidden");
-      customDesignBox.classList.add("hidden");
-      btnToStep2.disabled = true;
-      btnCreateVault.disabled = true;
+      customSectionsInput.value = "20";
 
-      document.querySelectorAll("[data-currency]").forEach((el) => el.classList.remove("selected"));
-      document.querySelectorAll("[data-mode]").forEach((el) => el.classList.remove("selected"));
-      btnCancelNewVault.classList.toggle("hidden", !allowCancel);
+      draft = {
+        currency: "USD",
+        mode: "days30",
+        presetAmount: PRESET_AMOUNTS.USD[1],
+        isOtherAmount: false
+      };
 
-      step1Box.classList.remove("hidden");
-      step2Box.classList.add("hidden");
-      badgeStep1.classList.add("active");
-      badgeStep2.classList.remove("active");
+      document.querySelectorAll("[data-currency]").forEach((b) => {
+        b.classList.toggle("selected", b.dataset.currency === draft.currency);
+      });
+      document.querySelectorAll("[data-mode]").forEach((b) => {
+        b.classList.toggle("selected", b.dataset.mode === draft.mode);
+      });
 
-      setupWizard.classList.remove("hidden");
+      presetSection.classList.remove("hidden");
+      customSection.classList.add("hidden");
+      otherAmountWrap.classList.add("hidden");
+      btnCancelSetup.classList.toggle("hidden", !allowCancel);
+
+      renderPresetAmounts();
+      setupCard.classList.remove("hidden");
       vaultView.classList.add("hidden");
     }
 
     document.querySelectorAll("[data-currency]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        document.querySelectorAll("[data-currency]").forEach((b) => b.classList.remove("selected"));
-        btn.classList.add("selected");
         draft.currency = btn.dataset.currency;
-        btnToStep2.disabled = false;
+        draft.presetAmount = PRESET_AMOUNTS[draft.currency][1];
+        draft.isOtherAmount = false;
+        otherAmountWrap.classList.add("hidden");
+
+        document.querySelectorAll("[data-currency]").forEach((b) => {
+          b.classList.toggle("selected", b.dataset.currency === draft.currency);
+        });
+        renderPresetAmounts();
       });
     });
-
-    btnToStep2.addEventListener("click", () => {
-      if (!draft.currency) return;
-      step1Box.classList.add("hidden");
-      step2Box.classList.remove("hidden");
-      badgeStep1.classList.remove("active");
-      badgeStep2.classList.add("active");
-      step2Title.textContent = `ثانياً: سمّ مطمورتك واختر نظام التحدي (${currencyLabel(draft.currency)})`;
-    });
-
-    btnBackToStep1.addEventListener("click", () => {
-      step2Box.classList.add("hidden");
-      step1Box.classList.remove("hidden");
-      badgeStep2.classList.remove("active");
-      badgeStep1.classList.add("active");
-    });
-
-    btnCancelNewVault.addEventListener("click", () => {
-      renderApp();
-    });
-
-    function validateStep2() {
-      if (!draft.mode) {
-        btnCreateVault.disabled = true;
-        return;
-      }
-      if (draft.mode === "days30" || draft.mode === "days50") {
-        btnCreateVault.disabled = !(draft.amount && draft.amount > 0);
-        return;
-      }
-      const amt = Number(customAmountInput.value);
-      const secRaw = customSectionsInput.value.trim();
-      const sec = secRaw ? Number(secRaw) : null;
-      const validAmt = amt > 0;
-      const validSec = sec === null || (Number.isInteger(sec) && sec >= 1 && sec <= 200);
-      draft.amount = validAmt ? amt : null;
-      draft.sections = validSec ? sec : null;
-      btnCreateVault.disabled = !(validAmt && validSec);
-    }
 
     document.querySelectorAll("[data-mode]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        document.querySelectorAll("[data-mode]").forEach((b) => b.classList.remove("selected"));
-        btn.classList.add("selected");
         draft.mode = btn.dataset.mode;
-        draft.amount = null;
-        draft.sections = null;
+        document.querySelectorAll("[data-mode]").forEach((b) => {
+          b.classList.toggle("selected", b.dataset.mode === draft.mode);
+        });
 
-        if (draft.mode === "days30" || draft.mode === "days50") {
-          customDesignBox.classList.add("hidden");
-          daysPresetSection.classList.remove("hidden");
-          const daysNum = draft.mode === "days30" ? 30 : 50;
-          daysPresetLabel.textContent = `اختر مبلغ تحدي الـ ${daysNum} يوماً`;
-          renderDayPresets(daysNum);
+        if (draft.mode === "custom") {
+          presetSection.classList.add("hidden");
+          customSection.classList.remove("hidden");
         } else {
-          daysPresetSection.classList.add("hidden");
-          customDesignBox.classList.remove("hidden");
-          customAmountInput.focus();
+          customSection.classList.add("hidden");
+          presetSection.classList.remove("hidden");
+          renderPresetAmounts();
         }
-        validateStep2();
       });
     });
 
-    function renderDayPresets(daysNum) {
-      daysAmountsGrid.innerHTML = "";
-      const presets = PRESET_AMOUNTS[draft.currency] || [];
-      presets.forEach((amt) => {
-        const perDay = amt / daysNum;
-        const card = document.createElement("button");
-        card.type = "button";
-        card.className = "choice-card";
-        card.innerHTML = `
-          <span class="choice-main">${formatMoney(amt, draft.currency)}</span>
-          <span class="choice-desc">متوسط ≈ ${formatMoney(perDay, draft.currency)}/يوم (${daysNum} يوماً)</span>
-        `;
-        card.addEventListener("click", () => {
-          daysAmountsGrid.querySelectorAll(".choice-card").forEach((c) => c.classList.remove("selected"));
-          card.classList.add("selected");
-          draft.amount = amt;
-          validateStep2();
-        });
-        daysAmountsGrid.appendChild(card);
-      });
-    }
-
-    customAmountInput.addEventListener("input", validateStep2);
-    customSectionsInput.addEventListener("input", validateStep2);
+    btnCancelSetup.addEventListener("click", () => {
+      setupCard.classList.add("hidden");
+      renderApp();
+    });
 
     btnCreateVault.addEventListener("click", () => {
-      validateStep2();
-      if (!draft.currency || !draft.mode || !draft.amount) return;
+      let amount = 0;
+      let count = 30;
+      let isDayMode = true;
 
-      const customName = vaultNameInput.value.trim();
+      if (draft.mode === "custom") {
+        amount = Number(customAmountInput.value);
+        count = Number(customSectionsInput.value) || 20;
+        isDayMode = false;
+      } else {
+        count = draft.mode === "days50" ? 50 : 30;
+        amount = draft.isOtherAmount ? Number(presetCustomAmountInput.value) : Number(draft.presetAmount);
+      }
+
+      if (!amount || amount <= 0) {
+        showToast("يرجى إدخال مبلغ صحيح أكبر من صفر");
+        return;
+      }
+
+      const tiles = splitIntoVariedSections(amount, count, draft.currency, isDayMode);
+      const totalTarget = Number(tiles.reduce((sum, t) => sum + t.value, 0).toFixed(2));
+
       const newVault = {
-        id: "v_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 5),
-        name: customName,
+        id: "v_" + Date.now(),
+        name: vaultNameInput.value.trim(),
         currency: draft.currency,
         mode: draft.mode,
-        targetAmount: draft.amount,
-        sectionsCount: draft.mode === "days30" ? 30 : draft.mode === "days50" ? 50 : draft.sections,
-        tiles: buildVaultTiles(draft),
-        createdAt: new Date().toISOString()
+        target: totalTarget,
+        tiles
       };
 
       state.vaults.push(newVault);
       state.activeVaultId = newVault.id;
       saveState();
-      setupWizard.classList.add("hidden");
+
+      setupCard.classList.add("hidden");
       renderApp();
-      showToast("تم إنشاء مطمورة Tikkat بنجاح!");
+      showToast("تم إنشاء المطمورة بنجاح!");
     });
 
-    // Vault View & Interactions
     function getActiveVault() {
-      return state.vaults.find((v) => v.id === state.activeVaultId) || state.vaults[0] || null;
+      return state.vaults.find((v) => v.id === state.activeVaultId) || null;
+    }
+
+    function renderVaultsBar() {
+      vaultsBar.innerHTML = "";
+      state.vaults.forEach((v, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "vault-tab" + (v.id === state.activeVaultId ? " active" : "");
+        btn.textContent = `${getDefaultVaultName(v, idx)} (${formatMoney(v.target, v.currency)})`;
+        btn.addEventListener("click", () => {
+          state.activeVaultId = v.id;
+          saveState();
+          renderActiveVault();
+        });
+        vaultsBar.appendChild(btn);
+      });
+    }
+
+    function renderActiveVault() {
+      renderVaultsBar();
+      const vault = getActiveVault();
+      if (!vault) return;
+
+      const vaultIndex = state.vaults.findIndex((v) => v.id === vault.id);
+      const saved = Number(
+        vault.tiles.filter((t) => t.checked).reduce((acc, t) => acc + t.value, 0).toFixed(2)
+      );
+      const remaining = Math.max(0, Number((vault.target - saved).toFixed(2)));
+      const checkedCount = vault.tiles.filter((t) => t.checked).length;
+      const totalCount = vault.tiles.length;
+      const pct = vault.target > 0 ? Math.min(100, Math.round((saved / vault.target) * 100)) : 0;
+
+      boardCustomName.textContent = getDefaultVaultName(vault, vaultIndex);
+      boardSubtitle.textContent = `الهدف: ${formatMoney(vault.target, vault.currency)} • ${totalCount} مربع`;
+
+      statSaved.textContent = formatMoney(saved, vault.currency);
+      statRemaining.textContent = formatMoney(remaining, vault.currency);
+      statTiles.textContent = `${checkedCount} / ${totalCount}`;
+      progressPercent.textContent = `${pct}%`;
+      progressFill.style.width = `${pct}%`;
+
+      squaresGrid.innerHTML = "";
+      vault.tiles.forEach((tile) => {
+        const el = document.createElement("button");
+        el.type = "button";
+        el.className = "tile" + (tile.checked ? " checked" : "");
+        el.innerHTML = `
+          <span class="tile-day">${tile.dayLabel}</span>
+          <span class="tile-val">${formatMoney(tile.value, vault.currency)}</span>
+        `;
+        el.addEventListener("click", () => {
+          tile.checked = !tile.checked;
+          saveState();
+          renderActiveVault();
+          if (tile.checked && checkedCount + 1 === totalCount) {
+            showToast("🎉 مبروك! أكملت مطمورتك بالكامل!");
+          }
+        });
+        squaresGrid.appendChild(el);
+      });
     }
 
     function renderApp() {
-      btnTogglePrivacy.textContent = state.revealAmounts ? "🙈 إخفاء المبلغ" : "👁️ إظهار المبلغ";
-
-      if (!state.vaults.length) {
-        openWizard(false);
+      if (state.vaults.length === 0) {
+        openSetup(false);
         return;
       }
-
-      setupWizard.classList.add("hidden");
-      vaultView.classList.remove("hidden");
-
-      const active = getActiveVault();
-      state.activeVaultId = active.id;
-
-      vaultsBar.innerHTML = "";
-      state.vaults.forEach((v, idx) => {
-        const tab = document.createElement("button");
-        tab.type = "button";
-        tab.className = "vault-tab" + (v.id === active.id ? " active" : "");
-        const title = getDefaultVaultName(v, idx);
-        const hiddenTag = state.revealAmounts ? ` (${formatMoney(v.targetAmount, v.currency)})` : "";
-        tab.textContent = `${title}${hiddenTag}`;
-        tab.addEventListener("click", () => {
-          state.activeVaultId = v.id;
-          saveState();
-          renderApp();
-        });
-        vaultsBar.appendChild(tab);
-      });
-
-      const activeIndex = state.vaults.findIndex((v) => v.id === active.id);
-      const displayVaultName = getDefaultVaultName(active, Math.max(0, activeIndex));
-
-      const savedSum = active.tiles
-        .filter((t) => t.checked)
-        .reduce((acc, t) => acc + Number(t.value), 0);
-      const remainingSum = Math.max(0, Number(active.targetAmount) - savedSum);
-      const checkedCount = active.tiles.filter((t) => t.checked).length;
-      const totalCount = active.tiles.length;
-      const pct = active.targetAmount > 0 ? Math.min(100, Math.round((savedSum / active.targetAmount) * 100)) : 0;
-
-      boardCustomName.textContent = `🪵 ${displayVaultName}`;
-
-      if (state.revealAmounts) {
-        statSaved.textContent = formatMoney(savedSum, active.currency);
-        statRemaining.textContent = formatMoney(remainingSum, active.currency);
-        statTarget.textContent = formatMoney(active.targetAmount, active.currency);
-        progressPercent.textContent = `${pct}%`;
-        progressFill.style.width = `${pct}%`;
-        boardSubtitle.textContent = `${currencyLabel(active.currency)} • الهدف: ${formatMoney(active.targetAmount, active.currency)} • ${totalCount} مربع`;
-      } else {
-        statSaved.textContent = "••••••••";
-        statRemaining.textContent = "••••••••";
-        statTarget.textContent = "••••••••";
-        progressPercent.textContent = "مخفي (اضغط إظهار المبلغ)";
-        progressFill.style.width = `${pct}%`;
-        boardSubtitle.textContent = `${currencyLabel(active.currency)} • ${totalCount} مربع • المبلغ مخفي للخصوصية`;
+      if (!getActiveVault()) {
+        state.activeVaultId = state.vaults[0].id;
+        saveState();
       }
-
-      statTiles.textContent = `${checkedCount} / ${totalCount}`;
-
-      squaresGrid.innerHTML = "";
-      active.tiles.forEach((tile) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "tile" + (tile.checked ? " checked" : "");
-        const dayTag = tile.dayLabel ? `<span class="tile-day">${tile.dayLabel}</span>` : "";
-        btn.innerHTML = `${dayTag}<span class="tile-val">${formatMoney(tile.value, active.currency)}</span>`;
-        btn.title = tile.checked ? "اضغط لإلغاء التيك" : "اضغط لوضع تيك عند إيداع هذا المبلغ";
-        btn.addEventListener("click", () => {
-          tile.checked = !tile.checked;
-          saveState();
-          renderApp();
-        });
-        squaresGrid.appendChild(btn);
-      });
+      setupCard.classList.add("hidden");
+      vaultView.classList.remove("hidden");
+      renderActiveVault();
     }
 
-    btnTogglePrivacy.addEventListener("click", () => {
-      state.revealAmounts = !state.revealAmounts;
-      saveState();
-      renderApp();
-    });
-
-    btnNewVault.addEventListener("click", () => {
-      openWizard(state.vaults.length > 0);
-    });
-
-    document.getElementById("btnRenameVault").addEventListener("click", () => {
-      const active = getActiveVault();
-      if (!active) return;
-      const nextName = prompt("أدخل اسماً جديداً للمطمورة:", active.name || "");
-      if (nextName === null) return;
-      active.name = nextName.trim();
-      saveState();
-      renderApp();
-      showToast("تم تحديث اسم المطمورة");
+    // Header & Vault Controls
+    document.getElementById("btnNewVault").addEventListener("click", () => {
+      openSetup(state.vaults.length > 0);
     });
 
     document.getElementById("btnResetVault").addEventListener("click", () => {
-      const active = getActiveVault();
-      if (!active) return;
-      if (!confirm("هل تريد إزالة جميع التيكّات وإعادة ضبط المربعات؟")) return;
-      active.tiles.forEach((t) => (t.checked = false));
+      const vault = getActiveVault();
+      if (!vault) return;
+      if (!confirm("هل تريد إزالة جميع علامات الصح من هذه المطمورة والبدء من جديد؟")) return;
+      vault.tiles.forEach((t) => (t.checked = false));
       saveState();
-      renderApp();
-      showToast("تمت إعادة ضبط المربعات");
+      renderActiveVault();
+      showToast("تمت إعادة ضبط المطمورة");
     });
 
     document.getElementById("btnDeleteVault").addEventListener("click", () => {
-      const active = getActiveVault();
-      if (!active) return;
-      if (!confirm("هل أنت متأكد من حذف هذه المطمورة من Tikkat؟")) return;
-      state.vaults = state.vaults.filter((v) => v.id !== active.id);
+      const vault = getActiveVault();
+      if (!vault) return;
+      if (!confirm("هل أنت متأكد من حذف هذه المطمورة نهائياً؟")) return;
+      state.vaults = state.vaults.filter((v) => v.id !== vault.id);
       state.activeVaultId = state.vaults[0]?.id || null;
       saveState();
       renderApp();
       showToast("تم حذف المطمورة");
     });
 
-    // Short Compact Backup Code (TK1-...)
-    btnToggleBackup.addEventListener("click", () => {
+    // Backup Controls
+    document.getElementById("btnToggleBackup").addEventListener("click", () => {
       backupPanel.classList.toggle("hidden");
-      if (!backupPanel.classList.contains("hidden") && !backupCodeInput.value.trim()) {
-        backupCodeInput.value = encodeShortCode(state);
-      }
     });
 
-    function toUrlSafeBase64(bytes) {
+    document.getElementById("btnCloseBackup").addEventListener("click", () => {
+      backupPanel.classList.add("hidden");
+    });
+
+    function encodeBackup(obj) {
+      const json = JSON.stringify(obj);
+      const bytes = new TextEncoder().encode(json);
       let bin = "";
-      for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
-      return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+      bytes.forEach((b) => (bin += String.fromCharCode(b)));
+      return "TK1-" + btoa(bin);
     }
 
-    function fromUrlSafeBase64(b64) {
-      const norm = b64.replace(/-/g, "+").replace(/_/g, "/");
-      const pad = norm.length % 4 ? "=".repeat(4 - (norm.length % 4)) : "";
-      const bin = atob(norm + pad);
+    function decodeBackup(code) {
+      const clean = code.trim();
+      if (!clean.startsWith("TK1-")) throw new Error("invalid");
+      const bin = atob(clean.slice(4));
       const bytes = new Uint8Array(bin.length);
       for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-      return bytes;
+      const json = new TextDecoder().decode(bytes);
+      return JSON.parse(json);
     }
 
-    // Compact representation: only store essential fields & checked bitmap
-    function encodeShortCode(appState) {
-      const compact = {
-        r: appState.revealAmounts ? 1 : 0,
-        a: appState.activeVaultId,
-        v: appState.vaults.map((v) => {
-          const vals = v.tiles.map((t) => Number(t.value));
-          const mask = v.tiles.map((t) => (t.checked ? "1" : "0")).join("");
-          return [
-            v.id,
-            v.name || "",
-            v.currency,
-            v.mode || "custom",
-            Number(v.targetAmount),
-            vals,
-            mask
-          ];
-        })
-      };
-      const bytes = new TextEncoder().encode(JSON.stringify(compact));
-      return "TK1-" + toUrlSafeBase64(bytes);
-    }
-
-    function decodeShortCode(code) {
-      const clean = code.trim();
-      if (!clean.startsWith("TK1-")) throw new Error("Prefix mismatch");
-      const bytes = fromUrlSafeBase64(clean.slice(4));
-      const compact = JSON.parse(new TextDecoder().decode(bytes));
-      if (!Array.isArray(compact.v)) throw new Error("Invalid payload");
-
-      const vaults = compact.v.map((item, vIdx) => {
-        const [id, name, currency, mode, targetAmount, vals, mask] = item;
-        const isDayMode = mode === "days30" || mode === "days50";
-        const tiles = (vals || []).map((val, tIdx) => ({
-          id: tIdx,
-          value: Number(val),
-          dayLabel: isDayMode ? `يوم ${tIdx + 1}` : `قسم ${tIdx + 1}`,
-          checked: mask?.[tIdx] === "1"
-        }));
-        return {
-          id: id || `v_${vIdx}`,
-          name: name || "",
-          currency: currency === "SYP" ? "SYP" : "USD",
-          mode: mode || "custom",
-          targetAmount: Number(targetAmount),
-          sectionsCount: tiles.length,
-          tiles
-        };
-      });
-
-      return {
-        vaults,
-        activeVaultId: compact.a || vaults[0]?.id || null,
-        revealAmounts: Boolean(compact.r)
-      };
-    }
-
-    document.getElementById("btnExportCode").addEventListener("click", () => {
-      backupCodeInput.value = encodeShortCode(state);
-      showToast("تم توليد كود Tikkat القصير");
-    });
-
-    document.getElementById("btnCopyCode").addEventListener("click", async () => {
-      const code = backupCodeInput.value.trim() || encodeShortCode(state);
+    document.getElementById("btnExportAndCopy").addEventListener("click", async () => {
+      if (state.vaults.length === 0) {
+        showToast("لا توجد مطمورة لحفظها بعد");
+        return;
+      }
+      const code = encodeBackup(state);
       backupCodeInput.value = code;
       try {
         await navigator.clipboard.writeText(code);
-        showToast("تم نسخ الكود القصير");
+        showToast("تم توليد الكود ونسخه إلى الحافظة!");
       } catch {
         backupCodeInput.select();
-        document.execCommand("copy");
-        showToast("تم نسخ الكود القصير");
+        showToast("تم توليد الكود، انسخه من المربع");
       }
     });
 
     document.getElementById("btnImportCode").addEventListener("click", () => {
-      const raw = backupCodeInput.value.trim();
-      if (!raw) {
-        showToast("الصق كود النسخ الاحتياطي أولاً");
-        return;
-      }
       try {
-        state = decodeShortCode(raw);
+        const parsed = decodeBackup(backupCodeInput.value);
+        if (!Array.isArray(parsed.vaults)) throw new Error("invalid");
+        state = {
+          vaults: parsed.vaults,
+          activeVaultId: parsed.activeVaultId || parsed.vaults[0]?.id || null
+        };
         saveState();
+        backupPanel.classList.add("hidden");
         renderApp();
-        showToast("تم استرجاع بيانات Tikkat بنجاح!");
+        showToast("تم استرجاع بياناتك بنجاح!");
       } catch {
-        showToast("الكود غير صالح أو ناقص");
+        showToast("الكود غير صحيح، تأكد من لصقه كاملاً");
       }
     });
 
-    // Initial render
+    // Boot
     renderApp();
   </script>
 </body>
