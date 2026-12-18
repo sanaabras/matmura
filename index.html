@@ -386,7 +386,7 @@
 
     .tiles-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(118px, 1fr));
       gap: 12px;
     }
 
@@ -394,12 +394,13 @@
       background: #ffffff;
       border: 2px solid #d5b07c;
       border-radius: 16px;
-      min-height: 78px;
-      padding: 10px 6px;
+      min-height: 98px;
+      padding: 8px 6px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
+      gap: 4px;
       position: relative;
       box-shadow: 0 4px 0 #dbc4a1;
       color: var(--text);
@@ -412,15 +413,22 @@
     }
 
     .tile-tag {
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       color: var(--muted);
       font-weight: 700;
-      margin-bottom: 3px;
       direction: ltr;
     }
 
+    .tile-img {
+      width: 78px;
+      height: 40px;
+      object-fit: contain;
+      border-radius: 6px;
+      display: block;
+    }
+
     .tile-amt {
-      font-size: 1.05rem;
+      font-size: 0.96rem;
       font-weight: 900;
       direction: ltr;
     }
@@ -431,6 +439,11 @@
       color: var(--accent-hover);
       box-shadow: inset 0 2px 4px rgba(20, 94, 71, 0.18);
       transform: translateY(2px);
+    }
+
+    .tile.checked .tile-img {
+      opacity: 0.55;
+      filter: grayscale(0.35);
     }
 
     .tile.checked .tile-amt {
@@ -707,17 +720,22 @@
       }
 
       .tiles-grid {
-        grid-template-columns: repeat(4, 1fr);
-        gap: 7px;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
       }
 
       .tile {
-        min-height: 64px;
+        min-height: 82px;
         border-radius: 11px;
       }
 
+      .tile-img {
+        width: 60px;
+        height: 32px;
+      }
+
       .tile-amt {
-        font-size: 0.85rem;
+        font-size: 0.82rem;
       }
 
       .kpi-val {
@@ -884,6 +902,15 @@
       { bill: 50,  weight: 7  },
       { bill: 25,  weight: 5  }
     ];
+
+    // ربط صور الليرة السورية من مجلد images بصيغة jpg
+    const SYP_IMAGES = {
+      25:  "images/25.jpg",
+      50:  "images/50.jpg",
+      100: "images/100.jpg",
+      200: "images/200.jpg",
+      500: "images/500.jpg"
+    };
 
     // الدولار: 100، 50، 20 الأكثر تداولاً، 10 و5 أقل
     const USD_WEIGHTED = [
@@ -1140,7 +1167,10 @@
         const btn = document.createElement("button");
         btn.type = "button";
         btn.className = "tile" + (tile.checked ? " checked" : "");
-        btn.innerHTML = `<span class="tile-tag">${tile.label}</span><span class="tile-amt">${money(tile.value, v.currency)}</span>`;
+        const imgHtml = v.currency === "SYP" && SYP_IMAGES[tile.value]
+          ? `<img class="tile-img" src="${SYP_IMAGES[tile.value]}" alt="فئة ${tile.value} ليرة سورية" />`
+          : "";
+        btn.innerHTML = `<span class="tile-tag">${tile.label}</span>${imgHtml}<span class="tile-amt">${money(tile.value, v.currency)}</span>`;
         btn.onclick = () => {
           historyStack.push({ vaultId: v.id, tileId: tile.id, prev: tile.checked });
           tile.checked = !tile.checked;
